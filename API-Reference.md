@@ -5,10 +5,10 @@ Main class used for interaction with the Twitch IRC.\
 Used to interact with Twitch Chat with commands, events and timed messages.\
 Responsible for sending and receiving IRC commands from/to Twitch.\
 
-**Raises**
+### Bot Raises
 * **TypeError** for incorrect types on constructor (`__init__`). 
 
-**Parameters**
+### Bot Parameters
 * **oauth** -> :str:\
   The OAuth token for the Twitch account being used.\
   Format: oauth:asdasd234asd234ad234asds23\
@@ -28,7 +28,7 @@ Responsible for sending and receiving IRC commands from/to Twitch.\
   This should be True on most occasions.\
   Could be False if using temporarily.
 
-**Important Variables**\
+### Bot Important Variables
 Generally, all variables that do not begin with an underscore are deemed important.
 
 * **prefix** -> :str:\
@@ -47,7 +47,7 @@ Generally, all variables that do not begin with an underscore are deemed importa
 * **timed_messages** -> :list<[TimedMessage](#timedmessage)>:\
   List of all the timed messages that are currently running.
 
-**Important Methods**\
+### Bot Important Methods
 Generally, all methods that do not begin with an underscore are deemed important.
 
 <a href="#join_channel">¶</a><a name="join_channel"></a>
