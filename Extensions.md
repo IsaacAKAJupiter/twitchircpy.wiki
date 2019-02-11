@@ -7,6 +7,8 @@
         - [Important Variables](#bot-important-variables)
         - [Important Methods](#bot-important-methods)
     - [ChatCommand](#chatcommand)
+        - [Parameters](#chatcommand-parameters)
+        - [Variables](#chatcommand-variables)
     - [ChatCommandCooldown](#chatcommandcooldown)
     - [Errors](#errors)
     - [Variable](#variable)
@@ -67,3 +69,47 @@ Generally, all methods that do not begin with an underscore are deemed important
   This method is for removing a custom variable via name.
   
 ***
+
+# ChatCommand
+
+<code>twitchircpy.extensions.customcommandbot.**ChatCommand**(name, channel, cooldown, permission, response, variables, aliases = None, count = None, timeuntil = None, timesince = None)</code>
+
+Class for storing information about a chat command.\
+Should not be manually created in most cases.
+
+### ChatCommand Parameters
+* **name** -> :str:\
+  The name of the chat command.\
+  Used for partial identification along with the channel.
+* **channel** -> :str:\
+  The channel name/handle that the chat command can be used in.\
+  Used for partial identification along with the name.
+* **cooldown** -> :int:\
+  The cooldown for the chat command.\
+  Though not shown in the parameters, this will default to 30 seconds when not overwritten upon creating a chat command.
+* **permission** -> :str:\
+  The permission for the chat command.\
+  Used for checking whether a user can use it or not.\
+  Note, it has to be one of the following: user, moderator, subscriber, admin, bits, broadcaster, global_mod, staff, turbo 
+  or vip.\
+  Though not shown in the parameters, this will default to user when not overwritten upon creating a chat command.
+* **response** -> :str:\
+  The full response for the chat command.\
+  This includes unformatted variables.
+* **variables** -> :list\<str\>:\
+  All of the variables found in the chat command.
+* **aliases** -> Optional[:list\<str\>: | :None:]\
+  All of the aliases for the chat command.
+* **count** -> Optional[:int: | :None:]\
+  Amount of times the chat command was used.\
+  This will increase upon chat command use.\
+  :None: if no count variable found in chat command.
+* **timeuntil** -> Optional[:datetime: | :None:]\
+  Amount of time until a specified datetime.\
+  Can be :None: if no datetime specified.
+* **timesince** -> Optional[:datetime: | :None:]\
+  Amount of time since a specified datetime.\
+  Can be :None: if no datetime specified.
+
+### ChatCommand Variables
+No extra variables are created within this class, so all of the variables are exactly the same as the [parameters](#chatcommand-parameters). 
