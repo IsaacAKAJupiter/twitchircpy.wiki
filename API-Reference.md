@@ -16,7 +16,9 @@ Used to interact with Twitch Chat with commands, events and timed messages.\
 Responsible for sending and receiving IRC commands from/to Twitch.
 
 ### Bot Raises
-* **TypeError** for incorrect types on constructor (`__init__`). 
+* **TypeError** for incorrect types on constructor (`__init__`).
+* **ValueError** for incorrect types within the channel list on method `_join_room`.
+* **AttributeError** on rare occurrences of the socket not existing on method `_connect`.
 
 ### Bot Parameters
 * **oauth** -> :str:\
@@ -56,6 +58,8 @@ Generally, all variables that do not begin with an underscore are deemed importa
   List of all the current commands on cooldown.
 * **timed_messages** -> :list\<[TimedMessage](#timedmessage)\>:\
   List of all the timed messages that are currently running.
+* **silenced_commands** -> :list\<int\>:\
+  List of all the silenced commands by ID.
 
 ### Bot Important Methods
 Generally, all methods that do not begin with an underscore are deemed important.
@@ -266,6 +270,24 @@ Generally, all methods that do not begin with an underscore are deemed important
   This method is used to check if a command exists via a name.
 
   On success, when a command is found, True is returned. On failure, when a command is not found, False is returned.
+
+***
+
+<a href="#silence_command">¶</a><a name="silence_command"></a>
+<code>**silence_command**(command)</code>
+  * command -> :str:\
+    Name of the command to silence.
+
+  This method is used to silence a command, stopping it from firing.
+
+***
+
+<a href="#unsilence_command">¶</a><a name="unsilence_command"></a>
+<code>**unsilence_command**(command)</code>
+  * command -> :str:\
+    Name of the command to remove the silence from.
+
+  This method is used to remove the silence from a command, allowing it to fire.
 
 ***
 
