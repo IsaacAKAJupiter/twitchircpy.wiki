@@ -36,7 +36,7 @@ Used for dynamic chat commands defined through Twitch chat.\
 Does not save chat commands on termination, so only recommended to those with a database or knowledge of Python's file I/O.
 
 ### Bot Raises
-* **TypeError** for incorrect types on the constructor for [twitchircpy.Bot](../../API-Reference#Bot) (`super().__init__`).
+* **TypeError** for incorrect types on the constructor for [twitchircpy.Bot](../API-Reference#bot) (`super().__init__`).
 
 ### Bot Parameters
 Since this inherits [twitchircpy.Bot](../API-Reference#bot) and is simply a subclass, it requires the same [parameters](../API-Reference#bot-parameters).
