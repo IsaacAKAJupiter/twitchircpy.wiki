@@ -52,7 +52,7 @@ Generally, all methods that do not begin with an underscore are deemed important
     and the second for an [Info](../API-Reference#info) object. I recommend having a third parameter that collects the 
     rest of the arguments since the function will get passed every argument that the user gave while using the chat 
     command. Example: user fires chat command `!hi these are arguments`, function gets passed the `!hi` 
-    [ChatCommand]#chatcommand) object, an [Info](../API-Reference#info) object, and three strings ("these", "are", 
+    [ChatCommand](#chatcommand) object, an [Info](../API-Reference#info) object, and three strings ("these", "are", 
     "arguments") as separate arguments. Using `func(command, info, *args)` will catch all the strings in a tuple.
 
   This method is for adding a custom variable.
