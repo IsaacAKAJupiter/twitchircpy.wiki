@@ -1,3 +1,13 @@
+# Table of Contents
+
+* **[Bot](#bot)**
+    - [Raises](#bot-raises)
+    - [Parameters](#bot-parameters)
+    - [Important Variables](#bot-important-variables)
+    - [Important Methods](#bot-important-methods)
+
+***
+
 # Bot
 <code>twitchircpy.**Bot**(oauth, nick, prefix, channel, reconnect)</code>
 
