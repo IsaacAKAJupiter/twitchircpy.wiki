@@ -3,7 +3,7 @@
 
 Main class used for interaction with the Twitch IRC.\
 Used to interact with Twitch Chat with commands, events and timed messages.\
-Responsible for sending and receiving IRC commands from/to Twitch.\
+Responsible for sending and receiving IRC commands from/to Twitch.
 
 ### Bot Raises
 * **TypeError** for incorrect types on constructor (`__init__`). 
