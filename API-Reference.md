@@ -28,10 +28,10 @@ Responsible for sending and receiving IRC commands from/to Twitch.
 * **prefix** -> :str:\
   The prefix is used for commands.\
   Mandatory since there is no default prefix.
-* **channel** -> :str: | :list<str>:\
+* **channel** -> :str: | :list\<str\>:\
   Channel is the username(s) of the Twitch channel(s) to join.\
   :str: for a single channel.\
-  :list<str>: for multiple channels.
+  :list/<str/>: for multiple channels.
 * **reconnect** -> :bool:\
   Reconnect is for responding to Twitch's IRC Ping.\
   Also for responding to Twitch's IRC Reconnect.\
@@ -43,18 +43,18 @@ Generally, all variables that do not begin with an underscore are deemed importa
 
 * **prefix** -> :str:\
   Returns the prefix. Is a property which also has a setter.
-* **channels** -> :list<str>:\
+* **channels** -> :list\<str\>:\
   List of channels currently joined.
-* **cogs** -> :list<module>:\
+* **cogs** -> :list\<module\>:\
   List of cog modules imported.\
   To see the name of a cog, use `__name__` on the module object.
-* **commands** -> :list<[Command](#command)>:\
+* **commands** -> :list\<[Command](#command)\>:\
   List of commands that can be called.
-* **events** -> :list<[Event](#event)>:\
+* **events** -> :list\<[Event](#event)\>:\
   List of all available events.
-* **cooldowns** -> :list<[Cooldown](#cooldown)>:\
+* **cooldowns** -> :list\<[Cooldown](#cooldown)\>:\
   List of all the current commands on cooldown.
-* **timed_messages** -> :list<[TimedMessage](#timedmessage)>:\
+* **timed_messages** -> :list\<[TimedMessage](#timedmessage)\>:\
   List of all the timed messages that are currently running.
 
 ### Bot Important Methods
