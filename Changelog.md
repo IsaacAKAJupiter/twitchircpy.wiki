@@ -25,7 +25,7 @@
 - Added the ability to silence commands. This does not remove the command, but stops it from executing.
   - Added `silence_command` method for `class:Bot`.
   - Added `unsilence_command` method for `class:Bot`.
-  - Added `class:SilencedError:.
+  - Added `class:SilencedError:`.
 - Added decorator `isvip`.
 - Added decorator `ispremium`. Premium is Twitch Prime.
 - Added a fix for `CTRL + C` causing errors (signal).
