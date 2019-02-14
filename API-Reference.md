@@ -1521,7 +1521,7 @@ Used for easily storing many timed messages.\
 Should not be manually created in most cases. Instead use [add_timed_message](#add_timed_message).
 
 ### TimedMessage Raises
-* **TypeError** for incorrect types for `required_chats` and `time`.
+* **TypeError** for incorrect types for `required_chats` and `time` on the constructor (`__init__`).
 
 ### TimedMessage Parameters
 * **name** -> :str:\
