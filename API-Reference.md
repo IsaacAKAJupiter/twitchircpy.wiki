@@ -5,6 +5,15 @@
     - [Parameters](#bot-parameters)
     - [Important Variables](#bot-important-variables)
     - [Important Methods](#bot-important-methods)
+* **[Command](#command)**
+    - [Parameters](#command-parameters)
+    - [Variables](#command-variables)
+* **[Event](#event)**
+    - [Parameters](#event-parameters)
+    - [Variables](#event-variables)
+* **[Message](#message)**
+    - [Parameters](#message-parameters)
+    - [Variables](#message-variables)
 
 ***
 
@@ -147,7 +156,7 @@ Generally, all methods that do not begin with an underscore are deemed important
 
 ***
 
-<a href="#event">¶</a><a name="event"></a>
+<a href="#bot-event">¶</a><a name="bot-event"></a>
 <code>**event**(func)</code>
   * func -> :function:\
     The function for the event.
@@ -556,4 +565,120 @@ Generally, all methods that do not begin with an underscore are deemed important
 
   Equivalent to `send_message(channel, f".delete {message_id}")`.
 
+***
+
+# Command
+
+<code>twitchircpy.**Command**(command_id, name, cog, function, cooldown, aliases=None)</code>
+
+Class used for storing information about a command.\
+Should not be manually created in most cases.
+
+### Command Parameters
+* **command_id** -> :int:\
+  The internal ID of the command.
+* **name** -> :str:\
+  The name of the command.\
+  AKA the name of the function of the command.
+* **cog** -> :class:\
+  The actual class of the cog containing the command.
+* **function** -> :function:\
+  The function object of the command.\
+  Used for calling the command.
+* **cooldown** -> :int: | :None:\
+  The cooldown amount for the command in seconds.\
+  Can be :None: if there is no cooldown.
+* **aliases** -> Optional[:list\<str\>: | :None:]\
+  List of aliases for the command.\
+  Can be :None: if there are no aliases.
+
+### Command Variables
+* **description** -> :str:\
+  Returns the [docstring](https://www.python.org/dev/peps/pep-0257/) of the command function.
+  
+***
+
+# Event
+
+<code>twitchircpy.**Event**(id, name, args)</code>
+
+This class is used for storing information about events.\
+Used internally to bundle events efficiently.\
+Should not be manually created in most cases.
+
+### Event Parameters
+* **id** -> :int:\
+  The internal ID of the event.
+* **name** -> :str:\
+  The name of the event.\
+  Used for easy event firing.
+* **args** -> :int:\
+  Amount of arguments the event takes.\
+  Used to ensure the user is using the event correctly.
+
+### Event Variables
+No extra variables are created within this class, so all of the variables are exactly the same as the [parameters](#event-parameters).
+  
+***
+
+# Message
+
+<code>twitchircpy.**Message**(channel, user, content, params)</code>
+
+Class used for storing information sent from the PRIVMSG command from the IRC.\
+Created for ease of use for the user.\
+Should not be manually created in most cases.
+
+### Message Parameters
+* **channel** -> :str:\
+  The channel that the message got sent to.
+* **user** -> :str:\
+  The user's name that sent the message.
+* **content** -> :str:\
+  The content of the message that got sent.\
+  AKA what the user sent to the channel.
+* **params** -> :dict\<str, str\>:\
+  A dictionary of parameters sent with the IRC command.\
+  Note, key: `has_me` indicates if the user used /me.
+  
+### Message Variables
+* **badges** -> Optional[:str: | :None:]\
+  A comma-separated string of all the user's chat badges and the values.\
+  Example: `broadcaster/1,subscriber/0` would indicate the user was the broadcaster and not a subscriber. Even though the 
+  broadcaster has to be subscribed to their own channel.\
+  Valid badges: `user`, `moderator`, `subscriber`, `admin`, `bits`, `broadcaster`, `global_mod`, `staff`, `turbo`, `vip`, 
+  `premium`.\
+  Note, premium is Prime and the value for bits is how many bits was in the message.
+* **bits** -> Optional[:int: | :None:]\
+  Amount of bits in the message.\
+  Can be :None: if there were no bits in the message.
+* **color** -> Optional[:str: | :None:]\
+  The user's chat color in hexadecimal RGB color code.
+  Can be :None: if never set.
+* **display_name** -> Optional[:str: | :None:]\
+  The user's display name.\
+  This is different from `user` since it can contain capitals. This is how the user is displayed in chat.\
+  Technically can be :None: if it was never set.
+* **emotes** -> Optional[:str: | :None:]\
+  A `/` separated list of emotes in the message.\
+  Syntax: `<emote ID>:<first index>-<last index>,<another first index>-<another last index>/<another emote ID>:<first 
+  index>-<last index>` where `emote ID` is the number to replace in this URL: `http://static- 
+  cdn.jtvnw.net/emoticons/v1/<emote ID>/:<size>` (`size` can be `1.0`, `2.0` or `3.0`) and `first index`/`last index` are 
+  the indexes of where the emotes are in the message.
+* **id** -> Optional[:str: | :None:]\
+  A unique ID for the message.
+* **mod** -> Optional[:int: | :None:]\
+  Whether the user is a moderator.\
+  1 if they are a moderator, 0 if they are not a moderator.
+* **room_id** -> Optional[:int: | :None:]\
+  The channel's ID that the message was sent to.
+* **tmi_sent_ts** -> Optional[:int: | :None:]\
+  Timestamp when the message was sent.\
+  Note, the timestamp is in Unix time (Epoch time).
+* **user_id** -> Optional[:int: | :None:]\
+  The user's ID that sent the message.
+* **has_me** -> :bool:\
+  Whether the message sent includes `/me`.
+  True if it includes, False if not.
+  
 ***
