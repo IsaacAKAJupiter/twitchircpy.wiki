@@ -73,3 +73,43 @@ my_bot.event(on_connect)
 Now once your instance connects, it will call the function and print `Connected` into the console. If you were to use an event that fires multiple times, like [on_message](#on_message), it would just call the function every time with the parameter being the new message.
 
 ***
+
+# Events
+
+These are all the standard events that come with both Bot classes.
+
+***
+
+### on_message
+
+`on_message` is the event sent when a user sends a message to a channel.
+
+There is only one parameter for this event, which is a [Message](API-Reference#message) object.
+
+```py
+def on_message(message):
+```
+
+***
+
+### on_usernotice
+
+`on_usernotice` is the general event for subs, resubs, gifted subs, anonymous gifted subs, mystery gifted subs, raids, rituals and charity events.
+
+There is only one parameter for this event, which is a [UserNotice](API-Reference#usernotice) object.
+
+```py
+def on_usernotice(usernotice):
+```
+
+***
+
+### on_userstate
+
+`on_userstate` is the event for when a user joins a channel or sends a message to a channel (usually just joining a channel, use [on_message](#on_message) for sent messages).
+
+There is only one parameter for this event, which is a [UserState](API-Reference#userstate) object.
+
+```py
+def on_userstate(userstate):
+```
