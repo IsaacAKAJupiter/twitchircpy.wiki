@@ -51,3 +51,6 @@
   any arguments.
 - Cleaned up nested if statements to help with future updates.
 - Removed unnecessary comments.
+
+## v1.0.4
+- Fixed an issue with events that would not allow them to work inside other classes.
