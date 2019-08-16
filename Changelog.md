@@ -54,3 +54,8 @@
 
 ## v1.0.4
 - Fixed an issue with events that would not allow them to work inside other classes.
+
+## v1.0.5
+- Changed all line endings to LF.
+- Changed format for all files to follow pep8.
+- Fixed issue where putting caps for any channel or the bot nickname would not allow it to connect.
